@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fifty Agents</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="vendor/xterm.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="head">
+  <h1>Fifty Agents</h1>
+  <div class="links" id="links"></div>
+  <nav class="menu" aria-label="Setup">
+    <button data-open="connections">Connections</button>
+    <button data-open="models">Models</button>
+    <button data-open="skills">Skills</button>
+    <button data-open="plugins">Plugins</button>
+    <button data-open="settings">Settings</button>
+  </nav>
+</header>
+
+<aside class="side">
+  <section class="brain" aria-label="Live agent network">
+    <canvas id="net" role="img" aria-label="Fifty agents drawn as nerve cells. A light travels between two cells when those agents message each other."></canvas>
+    <p id="net-name" class="net-name" aria-hidden="true"></p>
+    <button id="net-grow" class="net-grow" aria-label="Make the network bigger" title="Make bigger">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9.5 2.5h4v4M13 3 9 7M6.5 13.5h-4v-4M3 13l4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+  </section>
+  <section class="talk" aria-labelledby="talk-title">
+    <h2 id="talk-title">Messages between agents</h2>
+    <ol id="feed" class="feed"></ol>
+  </section>
+</aside>
+
+<main class="main">
+  <form id="goal-form" class="goal">
+    <label for="goal">What should the agents do?</label>
+    <textarea id="goal" rows="3" placeholder="For example: build a one page website for a tea shop, test it, and write a short README"></textarea>
+    <div class="goal-row">
+      <label class="inline">Give it to <select id="goal-agent"></select></label>
+      <button class="main-button" id="run">Start</button>
+      <button type="button" class="stop-button" id="stop" hidden>Stop all agents</button>
+    </div>
+    <p id="goal-error" class="error" role="alert"></p>
+  </form>
+  <section id="mission" aria-live="polite"></section>
+  <section id="agents" aria-label="Agents"></section>
+</main>
+
+<section class="term" id="term" aria-label="Terminal">
+  <div class="term-bar">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-shell" aria-controls="shell" aria-selected="true">Terminal</button>
+      <button role="tab" id="tab-commands" aria-controls="commands" aria-selected="false" tabindex="-1">Agent commands <span id="command-count"></span></button>
+    </div>
+    <button id="term-hide" aria-expanded="true">Hide</button>
+  </div>
+  <div id="shell" role="tabpanel" aria-labelledby="tab-shell"></div>
+  <div id="commands" role="tabpanel" aria-labelledby="tab-commands" tabindex="0" hidden></div>
+</section>
+
+<dialog id="setup" aria-labelledby="setup-title"><div class="sheet"><div class="sheet-head"><h2 id="setup-title"></h2><button data-close>Close</button></div><div id="setup-body"></div></div></dialog>
+<dialog id="agent" aria-labelledby="agent-title"><div class="sheet"><div class="sheet-head"><h2 id="agent-title"></h2><button data-close>Close</button></div><div id="agent-body"></div></div></dialog>
+<dialog id="big" class="big" aria-label="Agent network"><div class="big-frame"><canvas id="net-big" role="img" aria-label="Larger view of the agent network"></canvas><p id="net-big-name" class="net-name" aria-hidden="true"></p><button data-close class="net-grow">Close</button></div></dialog>
+<div id="lost" class="lost" role="status" hidden>The app stopped or was closed. Start it again; this page reconnects by itself.</div>
+
+<script src="vendor/xterm.js"></script>
+<script src="vendor/fit.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
